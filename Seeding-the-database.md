@@ -58,4 +58,4 @@ mutation {
 }
 ```
 
-You can check out how to query your data here.
+You can check out how to query your data [here](https://github.com/dush-t/pathways/wiki/Sample-Query).
