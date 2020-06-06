@@ -29,7 +29,17 @@ mutation {
 }
 ```
 
-Next, run this query to create a ReactJS pathway, in which the first step is the Nodejs Pathway. Make sure you replace the `[NODE_PATHWAY_ID_HERE]` with the pathway ID of the Nodejs Pathway (you can see the `id` from the neo4j browser).
+Use the following query to find the `id` of the inserted pathway. Keep a note of this as you will need it to insert steps into the pathway.
+
+```
+query {
+  Pathway {
+    id
+  }
+}
+```
+
+Next, run this query to create a ReactJS pathway, in which the first step is the Nodejs Pathway. Make sure you replace the `[NODE_PATHWAY_ID_HERE]` with the pathway ID of the Nodejs Pathway.
 
 ```graphql
 mutation {
@@ -41,7 +51,7 @@ mutation {
         difficulty: 2,
         index: 1,
         isPathway: true,
-        pathwayId: "Pathway_1591185891207_7395"
+        pathwayId: "[NODE_PATHWAY_ID_HERE]"
       },
       {
         name: "Learn JSX",
