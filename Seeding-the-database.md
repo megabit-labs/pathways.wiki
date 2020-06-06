@@ -31,7 +31,7 @@ mutation {
 
 Use the following query to find the `id` of the inserted pathway. Keep a note of this as you will need it to insert steps into the pathway.
 
-```
+```graphql
 query {
   Pathway {
     id
