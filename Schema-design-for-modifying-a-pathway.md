@@ -1,76 +1,25 @@
 There are two operations for Pathways CRUD,
-1. `createUpdatePathway`: Create new pathway, steps or update them
+1. `createUpdatePathway`: Create new pathway, steps or update them. The query updates all the fields of the path and steps. It also deletes previous relationships between step and content before updating it with a new content relationship.
+2. `deletePathway`: Delete steps or whole pathway. Passing `true` for `whole` argument deletes all the steps and then the path. Note that without `whole: true`, the Pathway is not deleted even if it has no steps.
 
-These operations are performed by the same API, but are mutually exclusive. The API can be used to perform only one of these operations at one time. It checks `createSteps`, `updateSteps`, `deleteSteps` in that order and tries to perform whichever is the first non-empty argument.
-
-```graphql
-    modifyPathwaySteps(
-        id: String
-        createSteps: [StepPayload]!
-        updateSteps: [StepPayload]!
-        deleteSteps: [StepPayload]!
-    ): StatusMessage
-```
 ***
 
 After [Seeding the database](https://github.com/dush-t/pathways/wiki/Seeding-the-database) you can try out the following queries. Remember to change the `PATHWAY_ID` and `STEP_ID`.
 
-### Add new steps
+### Create pathway and add steps
 ```graphql
 mutation {
-  modifyPathwaySteps(
-    id:"<PATHWAY_ID>",
-    createSteps:[
-      {
-        name: "Step 4",
-        difficulty: 1,
-        index: 4,
-        isPathway: false,
-        content: "step 1 content right here bruh"
-      },
-      {
-        name: "Step 5",
-        difficulty: 3,
-        index: 5,
-        isPathway: false,
-        content: "step 2 content right here bruh"
-      }
-    ],
-    updateSteps: [],
-    deleteSteps: [],
-  ) {
-    status,
-    message
-  }
-}
-```
-***
-
-### Modify existing steps
-```graphql
-mutation {
-  modifyPathwaySteps(
-    id:"<PATHWAY_ID>",
-    createSteps: [],
-    updateSteps:[
-      {
-        id: "<STEP_ID>",
-        name: "Step 4 -> 11",
-        difficulty: 1,
-        index: 10,
-        isPathway: false,
-        content: "step 1 content right here bruh"
-      },
-      {
-        id:"<STEP_ID>",
-        name: "Step 5 -> 13",
-        difficulty: 3,
-        index: 11,
-        isPathway: false,
-        content: "step 2 content right here bruh"
-      }
-    ],
-    deleteSteps: [],
+  createUpdatePathway(
+    id: "",
+    name: "NoMoreHoho",
+    steps: [{
+      id: "",
+			time: 5,
+      name: "Santa",
+      index: 0,
+      isPathway: true,
+      typeId: "<PATHWAY_ID>",
+    }],
   ) {
     status,
     message
@@ -80,22 +29,20 @@ mutation {
 ***
 
 ### Delete existing steps
+Query the db to get the id for the newly created pathway and step and then use it in the following query.
 ```graphql
 mutation {
-  modifyPathwaySteps(
-    id:"<PATHWAY_ID>",
-    createSteps: [],
-    updateSteps: [],
-    deleteSteps:[
-      {
-        id: "<STEP_ID>",
-        name: "Step 4 -> 11",
-        difficulty: 1,
-        index: 10,
-        isPathway: false,
-        content: "step 1 content right here bruh"
-      },
-    ],
+  deletePathway(
+    id: "<PATHWAY_ID>",
+    steps: [{
+      id: "<STEP_ID>",
+      time: 5,
+      name: "Santa",
+      index: 0,
+      isPathway: true,
+      typeId: "",
+    }],
+    whole: false
   ) {
     status,
     message
