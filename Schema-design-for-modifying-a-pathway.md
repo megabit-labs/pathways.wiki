@@ -1,7 +1,5 @@
-The `modifyPathwaySteps` defines an easy way to modify the steps of an existing pathway through three logical operations,
-1. Create new steps
-2. Change properties of existing steps
-3. Delete steps
+There are two operations for Pathways CRUD,
+1. `createUpdatePathway`: Create new pathway, steps or update them
 
 These operations are performed by the same API, but are mutually exclusive. The API can be used to perform only one of these operations at one time. It checks `createSteps`, `updateSteps`, `deleteSteps` in that order and tries to perform whichever is the first non-empty argument.
 
