@@ -1,21 +1,49 @@
-After seeding the database, try running this query - 
+After seeding the database, you can use the following queries. 
+
+To query a pathway, use this query:
 ```graphql
 query {
-  Pathway(name: "React") {
+  Pathway(id: "<PATHWAY_ID") {
     id
     name
     steps {
       id
       name
-      isPathway
-      pathway {
+    }
+  }
+}
+```
+
+To query an individual step: 
+```graphql
+query {
+  Step {
+    id
+    name
+    time
+    content {
+      content
+    }
+    isPathway
+    pathway {
+      steps {
+        name
         id
-        steps {
-          name
-        }
       }
     }
   }
 }
 ```
-Play around with it a bit. You can check the schema and the docs on the playground page itself.
+
+To search for a pathway: 
+
+```
+query {
+  SearchPathways(searchQuery: "React") {
+    id
+    name
+  }
+}
+```
+
+The schema is self-documented on the Playground. You can play around a bit to figure out the exact query you need. 
