@@ -37,7 +37,7 @@ query {
 
 To search for a pathway: 
 
-```
+```graphql
 query {
   SearchPathways(searchQuery: "React") {
     id
