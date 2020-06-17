@@ -1,71 +1,59 @@
 Get the server up and running, go to the GraphQL playground (probably at 0.0.0.0:3003, if you did not change any settings, and run the following queries to seed the database - 
 
-Run this command to create a simple Pathway for Nodejs, which has only simple steps (as in, no step is a Pathway itself)
+The mutations for creating content and pathways is necessarily decoupled. So first create some content. If you get an error check on [#18](https://github.com/dush-t/pathways/pull/18) which is yet to be merged.
+```graphql
+mutation {
+  createUpdateContent (id: "Best", title: "Spirited Away", content: "Chihiro")
+  {
+    status,
+    message,
+  }
+}
+```
+Similarly make more content if needed. Now create a pathway with the content.
 
 ```graphql
 mutation {
-  makePathway(
-    name: "Nodejs",
+  createUpdatePathway(
+    id:"Art",
+    name:"Ghibli Starter pack",
     steps: [
       {
-        name: "Step 1",
-        difficulty: 1,
-        index: 1,
-        isPathway: false,
-        content: "step 1 content right here bruh"
-      },
-      {
-        name: "Step 2",
-        difficulty: 3,
-        index: 2,
-        isPathway: false,
-        content: "step 2 content right here bruh"
+        id:"Step_0_987",
+        name:"Essential",
+        time: 3,
+        index: 0,
+        isPathway:false,
+        typeId:"Best"
       }
     ]
   ) {
-    status
+    status,
     message
   }
 }
 ```
-
-Use the following query to find the `id` of the inserted pathway. Keep a note of this as you will need it to insert steps into the pathway.
-
-```graphql
-query {
-  Pathway {
-    id
-  }
-}
-```
-
-Next, run this query to create a ReactJS pathway, in which the first step is the Nodejs Pathway. Make sure you replace the `[NODE_PATHWAY_ID_HERE]` with the pathway ID of the Nodejs Pathway.
+Now create a pathway using the previous pathway as content.
 
 ```graphql
 mutation {
-  makePathway(
-    name: "React",
+  createUpdatePathway(
+    id:"Art-redefined",
+    name:"Ghibli Advanced pack",
     steps: [
       {
-        name: "Learn Nodejs",
-        difficulty: 2,
-        index: 1,
-        isPathway: true,
-        pathwayId: "[NODE_PATHWAY_ID_HERE]"
-      },
-      {
-        name: "Learn JSX",
-        difficulty: 3,
-        index: 2,
-        isPathway: false,
-        content: "Some content about how to learn JSX"
+        id:"Step_0_123",
+        name:"Basics",
+        time: 9,
+        index: 0,
+        isPathway:true,
+        typeId:"Art"
       }
     ]
   ) {
-    status
+    status,
     message
   }
 }
-```
 
-You can check out how to query your data [here](https://github.com/dush-t/pathways/wiki/Sample-Query).
+```
